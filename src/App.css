@@ -1,42 +1,126 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* ================================
+   NAVBAR
+   ================================ */
+
+nav {
+  background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 12px 20px;
+  display: flex;
+  gap: 20px;
+  font-size: 16px;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+nav a {
+  color: #222;
+  font-weight: 500;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+nav a:hover {
+  color: #007bff;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* ================================
+   SECCIONES PRINCIPALES
+   ================================ */
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  margin-bottom: 15px;
 }
 
-.card {
-  padding: 2em;
+.page {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin-top: 20px;
 }
 
-.read-the-docs {
-  color: #888;
+/* ================================
+   LISTA DE TODOS
+   ================================ */
+
+.todo-item {
+  background: #ffffff;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.todo-text.done {
+  text-decoration: line-through;
+  color: #777;
+}
+
+.todo-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-edit {
+  background: #ffc107;
+  color: #222;
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-complete {
+  background: #28a745;
+  color: white;
+}
+
+/* ================================
+   FORMULARIOS
+   ================================ */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input,
+textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button[type="submit"] {
+  background: #007bff;
+  color: white;
+  padding: 12px;
+  font-weight: bold;
+}
+
+button[type="submit"]:hover {
+  background: #0056b3;
+}
+
+/* ================================
+   ESTADOS (LOADING / ERROR)
+   ================================ */
+
+.loading {
+  font-size: 16px;
+  color: #555;
+}
+
+.error {
+  background: #ffdddd;
+  color: #b30000;
+  padding: 10px;
+  border-left: 4px solid #b30000;
+  margin-bottom: 15px;
 }

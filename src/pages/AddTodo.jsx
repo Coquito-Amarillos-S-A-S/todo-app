@@ -12,13 +12,22 @@ export default function AddTodo() {
 
     setLoading(true);
 
-    await fetch("http://localhost:3001/todos", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, completed: false }),
-    });
+    try {
+      const res = await fetch("http://localhost:3001/todos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, completed: false }),
+      });
 
-    nav("/todos");
+      if (!res.ok) throw new Error(`Error ${res.status}: ${res.statusText}`);
+
+      // opcional: const data = await res.json();
+      setLoading(false);
+      nav("/todos");
+    } catch (err) {
+      setLoading(false);
+      alert("No se pudo guardar la tarea: " + err.message);
+    }
   };
 
   return (

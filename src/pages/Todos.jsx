@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import TodoItem from "../components/TodoItem";
 import Loading from "../components/Loading";
 import ErrorMessage from "../components/ErrorMessage";
@@ -9,11 +9,8 @@ export default function Todos() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    fetchTodos();
-  }, []);
-
-  const fetchTodos = async () => {
+  // ✅ Versión profesional: fetchTodos con useCallback
+  const fetchTodos = useCallback(async () => {
     try {
       const res = await fetch("http://localhost:3001/todos");
       if (!res.ok) throw new Error("Error cargando los todos");
@@ -24,8 +21,14 @@ export default function Todos() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []); // ← Array vacío para que no cambie en cada render
 
+  // Ejecutar solo una vez al montar
+  useEffect(() => {
+    fetchTodos();
+  }, [fetchTodos]);
+
+  // Cambiar estado completado/pendiente
   const toggleTodo = async (todo) => {
     await fetch(`http://localhost:3001/todos/${todo.id}`, {
       method: "PATCH",
@@ -40,12 +43,37 @@ export default function Todos() {
     );
   };
 
+  // Eliminar todo
   const deleteTodo = async (id) => {
     if (!confirm("¿Eliminar este todo?")) return;
 
-    await fetch(`http://localhost:3001/todos/${id}`, { method: "DELETE" });
+    await fetch(`http://localhost:3001/todos/${id}`, {
+      method: "DELETE",
+    });
+
     setTodos((prev) => prev.filter((t) => t.id !== id));
   };
 
   if (loading) return <Loading />;
+  if (error) return <ErrorMessage msg={error} />;
+
+  return (
+    <section>
+      <h1>Lista de Todos</h1>
+      <Link to="/add">➕ Crear nuevo Todo</Link>
+
+      {todos.length === 0 ? (
+        <p>No hay todos aún</p>
+      ) : (
+        todos.map((todo) => (
+          <TodoItem
+            key={todo.id}
+            todo={todo}
+            onToggle={() => toggleTodo(todo)}
+            onDelete={() => deleteTodo(todo.id)}
+          />
+        ))
+      )}
+    </section>
+  );
 }

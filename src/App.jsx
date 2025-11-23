@@ -7,7 +7,7 @@ import EditTodo from "./pages/EditTodo";
 export default function App() {
   return (
     <div>
-      <nav style={{ display: "flex", gap: "20px", padding: "10px" }}>
+      <nav className="nav">
         <Link to="/">Inicio</Link>
         <Link to="/todos">Todos</Link>
         <Link to="/add">Agregar Todo</Link>

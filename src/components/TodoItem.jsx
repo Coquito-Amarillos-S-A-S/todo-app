@@ -2,22 +2,22 @@ import { Link } from "react-router-dom";
 
 export default function TodoItem({ todo, onToggle, onDelete }) {
   return (
-    <li>
-      <input
-        type="checkbox"
-        checked={todo.completed}
-        onChange={() => onToggle(todo)}
-      />
-
-      <span
-        style={{ textDecoration: todo.completed ? "line-through" : "none" }}
-      >
+    <li className="todo-item">
+      <div className={`todo-text ${todo.completed ? "done" : ""}`}>
         {todo.title}
-      </span>
+      </div>
 
-      <Link to={`/edit/${todo.id}`}>Editar</Link>
+      <div className="todo-buttons">
+        <input type="checkbox" checked={todo.completed} onChange={onToggle} />
 
-      <button onClick={() => onDelete(todo.id)}>Eliminar</button>
+        <Link to={`/edit/${todo.id}`} className="btn-edit">
+          Editar
+        </Link>
+
+        <button className="btn-delete" onClick={onDelete}>
+          Eliminar
+        </button>
+      </div>
     </li>
   );
 }

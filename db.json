@@ -1,6 +1,9 @@
 {
   "todos": [
-    { "id": 1, "title": "Aprender React", "completed": false },
-    { "id": 2, "title": "Hacer ejercicio", "completed": true }
+    {
+      "id": "2a5b",
+      "title": "hola",
+      "completed": false
+    }
   ]
 }
